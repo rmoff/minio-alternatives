@@ -14,6 +14,17 @@ echo "    ░  ≋≋≋≋≋≋≋  ┗━━━━━━━━━━━━━
 echo "    ░▒▓██████████████████████████████████████████████████▓▒░"
 echo ""
 
+echo "Waiting for all services to be ready..."
+until docker compose exec mc mc ls garage 2>&1 | grep -q "warehouse"; do
+    echo "...waiting for Garage..."
+    sleep 2
+done
+until curl -sf http://localhost:8181/v1/config >/dev/null 2>&1; do
+    echo "...waiting for Iceberg REST..."
+    sleep 2
+done
+echo ""
+
 echo "1. Checking Garage buckets (before)..."
 docker compose exec garage /garage -c /etc/garage.toml bucket list
 echo ""

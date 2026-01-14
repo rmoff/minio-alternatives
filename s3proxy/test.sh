@@ -15,7 +15,7 @@ echo "    ░▒▓████████████████████�
 echo ""
 
 echo "Waiting for all services to be ready..."
-until docker compose exec mc mc ls s3proxy >/dev/null 2>&1; do
+until docker compose exec mc mc ls s3proxy 2>&1 | grep -q "warehouse"; do
     echo "...waiting for s3proxy..."
     sleep 2
 done
