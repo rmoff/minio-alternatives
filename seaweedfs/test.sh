@@ -15,7 +15,7 @@ echo "    ░▒▓████████████████████�
 echo ""
 
 echo "Waiting for all services to be ready..."
-until docker compose exec mc mc ls seaweedfs >/dev/null 2>&1; do
+until docker compose exec mc mc ls seaweedfs 2>&1 | grep -q "warehouse"; do
     echo "...waiting for SeaweedFS..."
     sleep 2
 done

@@ -15,7 +15,7 @@ echo "    ░▒▓████████████████████�
 echo ""
 
 echo "Waiting for all services to be ready..."
-until docker compose exec mc mc ls cloudserver >/dev/null 2>&1; do
+until docker compose exec mc mc ls cloudserver 2>&1 | grep -q "warehouse"; do
     echo "...waiting for CloudServer..."
     sleep 2
 done
