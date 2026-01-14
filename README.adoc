@@ -1,0 +1,4 @@
+# Alternatives to MinIO for single-node local S3
+
+See https://rmoff.net/2026/01/14/alternatives-to-minio-for-single-node-local-s3/[this blog post] for full details.
+
